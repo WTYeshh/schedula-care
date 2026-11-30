@@ -6,9 +6,26 @@ declare global {
   var prismaClientSingleton: PrismaClient | undefined;
 }
 
+const getDatabaseUrl = () => {
+  const url =
+    process.env.DATABASE_URL ||
+    process.env.POSTGRES_URL ||
+    process.env.POSTGRES_PRISMA_URL;
+  return url;
+};
+
+const databaseUrl = getDatabaseUrl();
+
 export const prisma =
   globalThis.prismaClientSingleton ??
   new PrismaClient({
+    datasources: databaseUrl
+      ? {
+          db: {
+            url: databaseUrl,
+          },
+        }
+      : undefined,
     log:
       process.env.NODE_ENV === "development"
         ? ["warn", "error"]

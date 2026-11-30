@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useRef, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import ThemeToggle from "@/components/theme/ThemeToggle";
-import AdminPanelModal from "@/components/admin/AdminPanelModal";
 import {
   ArrowRight,
   Database,
@@ -19,19 +19,19 @@ import {
 } from "lucide-react";
 
 export default function HomePage() {
-  const [isAdminOpen, setIsAdminOpen] = useState(false);
+  const router = useRouter();
   const lastClickRef = useRef<number>(0);
   const lastTouchRef = useRef<number>(0);
 
-  // Keyboard shortcut Ctrl+Shift+A & custom event to open Admin Console
+  // Keyboard shortcut Ctrl+Shift+A to open Admin Console full page
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") {
         e.preventDefault();
-        setIsAdminOpen((prev) => !prev);
+        router.push("/admin");
       }
     };
-    const handleCustomOpen = () => setIsAdminOpen(true);
+    const handleCustomOpen = () => router.push("/admin");
 
     window.addEventListener("keydown", handleKey);
     window.addEventListener("schedula:open-admin", handleCustomOpen);
@@ -39,25 +39,23 @@ export default function HomePage() {
       window.removeEventListener("keydown", handleKey);
       window.removeEventListener("schedula:open-admin", handleCustomOpen);
     };
-  }, []);
+  }, [router]);
 
-  // Infallible double-click & double-tap detector for top-left SVG logo and brand name
+  // Double-click on top-left SVG logo navigates to full /admin page
   const handleLogoClick = (e: React.MouseEvent) => {
-    // 1. Native browser click count for double-click
     if (e.detail >= 2) {
       e.preventDefault();
       e.stopPropagation();
-      setIsAdminOpen(true);
+      router.push("/admin");
       lastClickRef.current = 0;
       return;
     }
 
-    // 2. High-precision timestamp interval fallback (<1000ms)
     const now = Date.now();
     if (now - lastClickRef.current < 1000) {
       e.preventDefault();
       e.stopPropagation();
-      setIsAdminOpen(true);
+      router.push("/admin");
       lastClickRef.current = 0;
     } else {
       lastClickRef.current = now;
@@ -68,7 +66,7 @@ export default function HomePage() {
     const now = Date.now();
     if (now - lastTouchRef.current < 800) {
       e.preventDefault();
-      setIsAdminOpen(true);
+      router.push("/admin");
       lastTouchRef.current = 0;
     } else {
       lastTouchRef.current = now;
@@ -77,15 +75,9 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white flex flex-col justify-between selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black font-sans transition-colors duration-200">
-      {/* Admin Panel Modal (Opened by double-clicking top-left logo) */}
-      <AdminPanelModal
-        isOpen={isAdminOpen}
-        onClose={() => setIsAdminOpen(false)}
-      />
-
       {/* Header */}
       <header className="h-20 border-b border-neutral-200 dark:border-neutral-800 px-6 sm:px-12 flex items-center justify-between sticky top-0 z-40 bg-white/90 dark:bg-black/90 backdrop-blur-sm">
-        {/* Top-Left SVG Logo (Double-click opens Admin Console) */}
+        {/* Top-Left SVG Logo (Double-click opens Admin Console Page) */}
         <div className="flex items-center gap-3">
           <div
             role="button"
@@ -93,16 +85,16 @@ export default function HomePage() {
             onClick={handleLogoClick}
             onDoubleClick={(e) => {
               e.preventDefault();
-              setIsAdminOpen(true);
+              router.push("/admin");
             }}
             onTouchEnd={handleTouchEnd}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
-                setIsAdminOpen(true);
+                router.push("/admin");
               }
             }}
-            title="Schedula"
+            title="Schedula (Double-click to open Admin Page)"
             className="flex items-center gap-3 cursor-pointer select-none group focus:outline-none"
           >
             {/* SVG Logo */}
@@ -126,9 +118,16 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Top-Right: Theme Toggle & Navigation */}
-        <div className="flex items-center gap-3 sm:gap-4">
+        {/* Top-Right: Theme Toggle, Admin, and Navigation */}
+        <div className="flex items-center gap-2 sm:gap-4">
           <ThemeToggle />
+
+          <Link
+            href="/admin"
+            className="px-3 py-1.5 text-xs font-mono font-medium tracking-wide uppercase text-neutral-600 dark:text-neutral-300 hover:text-black dark:hover:text-white transition-colors border border-transparent hover:border-neutral-300 dark:hover:border-neutral-700"
+          >
+            Admin
+          </Link>
 
           <Link
             href="/login"
@@ -373,12 +372,12 @@ export default function HomePage() {
       {/* Minimal Monochrome Footer */}
       <footer className="border-t border-neutral-200 dark:border-neutral-800 py-8 px-6 sm:px-12 text-center text-xs text-neutral-500 font-mono flex flex-col sm:flex-row items-center justify-between gap-4">
         <span>Schedula Health // Double-Booking Protected by Aiven PostgreSQL</span>
-        <button
-          onClick={() => setIsAdminOpen(true)}
+        <Link
+          href="/admin"
           className="hover:text-black dark:hover:text-white uppercase tracking-wider transition-colors underline cursor-pointer"
         >
           [ Open Admin Console (admin:1234) ]
-        </button>
+        </Link>
         <span>Aiven PostgreSQL + Valkey + Kafka</span>
       </footer>
     </div>

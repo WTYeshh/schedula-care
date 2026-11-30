@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <rect width="800" height="600" fill="#0d0d0d"/>
+  
+  <!-- Subtle grid pattern -->
+  <pattern id="grid3" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#222222" stroke-width="0.75"/>
+  </pattern>
+  <rect width="800" height="600" fill="url(#grid3)" opacity="0.6"/>
+
+  <g stroke="#ffffff" stroke-width="1.5" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- Floor line with gym rubber mat pattern -->
+    <line x1="80" y1="480" x2="720" y2="480" stroke="#555555" stroke-width="1"/>
+    <line x1="80" y1="490" x2="720" y2="490" stroke="#333333" stroke-width="1" stroke-dasharray="8,8"/>
+
+    <!-- Squat / Power Rack uprights -->
+    <line x1="160" y1="120" x2="160" y2="480" stroke-width="2"/>
+    <line x1="320" y1="120" x2="320" y2="480" stroke-width="2"/>
+    <line x1="150" y1="120" x2="330" y2="120" stroke-width="2"/>
+    <!-- Pull-up bar -->
+    <line x1="160" y1="150" x2="320" y2="150" stroke="#888888"/>
+    <!-- Safety pins -->
+    <line x1="160" y1="280" x2="320" y2="280" stroke="#aaaaaa" stroke-dasharray="6,4"/>
+
+    <!-- Barbell resting across pins with bumper plates -->
+    <line x1="130" y1="275" x2="350" y2="275" stroke="#ffffff" stroke-width="2"/>
+    <!-- Plates -->
+    <rect x="140" y="245" width="12" height="60" fill="#181818" stroke="#ffffff"/>
+    <rect x="328" y="245" width="12" height="60" fill="#181818" stroke="#ffffff"/>
+
+    <!-- Minimalist Adjustable Flat Bench -->
+    <rect x="190" y="420" width="100" height="15" fill="#161616" stroke="#ffffff"/>
+    <line x1="210" y1="435" x2="210" y2="480"/>
+    <line x1="270" y1="435" x2="270" y2="480"/>
+
+    <!-- Cast Iron Kettlebell Trio -->
+    <g transform="translate(420, 420)">
+      <path d="M 10 30 C 5 55, 35 55, 30 30 Z" fill="#161616" stroke="#ffffff"/>
+      <path d="M 12 30 C 12 18, 28 18, 28 30" stroke="#ffffff"/>
+    </g>
+    <g transform="translate(470, 400)">
+      <path d="M 10 40 C 2 75, 48 75, 40 40 Z" fill="#161616" stroke="#ffffff"/>
+      <path d="M 14 40 C 14 24, 36 24, 36 40" stroke="#ffffff"/>
+    </g>
+
+    <!-- Wall Interval Timer (Digital Clock) -->
+    <rect x="520" y="120" width="160" height="65" fill="#111111" stroke="#ffffff"/>
+    <text x="545" y="162" fill="#ffffff" font-family="monospace" font-size="28" font-weight="bold" letter-spacing="4">00:45</text>
+    <circle cx="650" cy="152" r="4" fill="#ffffff"/>
+
+    <!-- Performance Assessment Clipboard & Measuring Tape -->
+    <rect x="540" y="240" width="120" height="150" fill="#141414" stroke="#666666"/>
+    <line x1="560" y1="270" x2="630" y2="270" stroke="#aaaaaa"/>
+    <line x1="560" y1="295" x2="640" y2="295" stroke="#666666"/>
+    <line x1="560" y1="320" x2="620" y2="320" stroke="#666666"/>
+    <line x1="560" y1="345" x2="640" y2="345" stroke="#666666"/>
+    <rect x="580" y="232" width="40" height="12" fill="#222222" stroke="#ffffff"/>
+
+    <!-- Label badge -->
+    <rect x="80" y="520" width="220" height="32" fill="#000000" stroke="#ffffff" stroke-width="1"/>
+    <text x="95" y="541" fill="#ffffff" font-family="monospace" font-size="11" font-weight="bold" letter-spacing="2">03 / FITNESS & REHAB</text>
+  </g>
+</svg>

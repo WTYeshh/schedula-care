@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <rect width="800" height="600" fill="#0d0d0d"/>
+  
+  <!-- Subtle grid background -->
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#222222" stroke-width="0.75"/>
+  </pattern>
+  <rect width="800" height="600" fill="url(#grid)" opacity="0.6"/>
+
+  <!-- Minimalist Clinical Consultation Room -->
+  <g stroke="#ffffff" stroke-width="1.5" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- Floor line -->
+    <line x1="80" y1="480" x2="720" y2="480" stroke="#555555" stroke-width="1"/>
+
+    <!-- Doctor's Modern Minimalist Desk -->
+    <rect x="220" y="320" width="360" height="15" fill="#161616"/>
+    <line x1="250" y1="335" x2="250" y2="480"/>
+    <line x1="550" y1="335" x2="550" y2="480"/>
+    <line x1="380" y1="335" x2="380" y2="480" stroke-dasharray="4,4" stroke="#444444"/>
+
+    <!-- Ultra-thin Consultation Monitor -->
+    <rect x="260" y="220" width="130" height="85" fill="#111111"/>
+    <line x1="260" y1="285" x2="390" y2="285" stroke="#333333"/>
+    <!-- ECG chart line on screen -->
+    <path d="M 270 255 L 295 255 L 302 240 L 310 270 L 318 245 L 325 255 L 380 255" stroke="#888888" stroke-width="1.2"/>
+    <line x1="325" y1="305" x2="325" y2="320"/>
+    <line x1="305" y1="320" x2="345" y2="320"/>
+
+    <!-- Stethoscope resting on desk -->
+    <path d="M 430 330 C 430 350, 470 350, 470 330" stroke="#aaaaaa" stroke-width="1.5"/>
+    <path d="M 430 330 C 420 325, 415 315, 415 310" stroke="#aaaaaa" stroke-width="1.5"/>
+    <path d="M 470 330 C 480 325, 485 315, 485 310" stroke="#aaaaaa" stroke-width="1.5"/>
+    <circle cx="450" cy="358" r="8" fill="#222222" stroke="#ffffff"/>
+
+    <!-- Patient Chart Clipboard & Pen -->
+    <rect x="495" y="322" width="60" height="12" fill="#222222"/>
+    <line x1="500" y1="326" x2="545" y2="326" stroke="#888888" stroke-width="1"/>
+    <line x1="565" y1="323" x2="565" y2="333" stroke="#aaaaaa" stroke-width="2"/>
+
+    <!-- Doctor's Ergonomic Task Chair Outline -->
+    <path d="M 330 180 L 370 180 L 365 260 L 335 260 Z" stroke="#666666" fill="#141414"/>
+    <line x1="350" y1="260" x2="350" y2="320" stroke="#666666"/>
+    <!-- Chair headrest -->
+    <rect x="338" y="155" width="24" height="18" rx="2" stroke="#666666" fill="#141414"/>
+
+    <!-- Wall-mounted Anatomical / Medical Chart (Square frame) -->
+    <rect x="520" y="110" width="150" height="180" fill="#141414" stroke="#444444"/>
+    <line x1="535" y1="130" x2="655" y2="130" stroke="#666666"/>
+    <!-- Heart schematic on wall chart -->
+    <path d="M 595 180 C 595 150, 565 150, 565 175 C 565 200, 595 220, 595 230 C 595 220, 625 200, 625 175 C 625 150, 595 150, 595 180 Z" stroke="#888888" stroke-width="1"/>
+    <!-- Small plus symbol -->
+    <line x1="640" y1="120" x2="640" y2="130" stroke="#ffffff" stroke-width="1"/>
+    <line x1="635" y1="125" x2="645" y2="125" stroke="#ffffff" stroke-width="1"/>
+
+    <!-- Architectural Window Frame (Natural light) -->
+    <rect x="110" y="90" width="110" height="230" stroke="#333333"/>
+    <line x1="165" y1="90" x2="165" y2="320" stroke="#2a2a2a"/>
+    <line x1="110" y1="200" x2="220" y2="200" stroke="#2a2a2a"/>
+
+    <!-- Label badge -->
+    <rect x="80" y="520" width="220" height="32" fill="#000000" stroke="#ffffff" stroke-width="1"/>
+    <text x="95" y="541" fill="#ffffff" font-family="monospace" font-size="11" font-weight="bold" letter-spacing="2">01 / CLINICAL PRACTICE</text>
+  </g>
+</svg>

@@ -1,0 +1,325 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+enum OutboxStatus {
+  PENDING
+  PUBLISHED
+  FAILED
+}
+
+// 1. Users (Clinics, Practices & Solo Providers)
+model User {
+  id                 String             @id @default(uuid())
+  email              String             @unique
+  passwordHash       String
+  role               String             @default("HOST")
+  createdAt          DateTime           @default(now()) @map("created_at")
+  updatedAt          DateTime           @updatedAt @map("updated_at")
+
+  profile            UserProfile?
+  appointmentTypes   AppointmentType[]
+  availabilityRules  AvailabilityRule[]
+  unavailableDates   UnavailableDate[]
+  hostBookings       Booking[]          @relation("HostBookings")
+  practitioners      Practitioner[]
+  timeBlocks         TimeBlock[]
+  waitlistEntries    WaitlistEntry[]
+
+  @@map("users")
+}
+
+// 2. User Profiles (Practice / Clinic Branding & Setup)
+model UserProfile {
+  id                 String    @id @default(uuid())
+  userId             String    @unique @map("user_id")
+  fullName           String    @map("full_name")
+  username           String    @unique
+  profileImage       String?   @map("profile_image")
+  bio                String?   @db.Text
+  timeZone           String    @default("UTC") @map("time_zone")
+  bufferTimeMinutes  Int       @default(10) @map("buffer_time_minutes")
+  minNoticeHours     Int       @default(2) @map("min_notice_hours")
+  maxNoticeDays      Int       @default(60) @map("max_notice_days")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([username])
+  @@map("user_profiles")
+}
+
+// 3. Appointment Types (Consultations, Therapy, Training, Classes)
+model AppointmentType {
+  id                 String          @id @default(uuid())
+  userId             String          @map("user_id")
+  title              String
+  slug               String
+  description        String?         @db.Text
+  duration           Int             // Duration in minutes
+  bufferTimeMinutes  Int             @default(10) @map("buffer_time_minutes")
+  price              Float?          @default(0)
+  mode               String          @default("IN_PERSON") // IN_PERSON, ONLINE
+  locationType       String          @default("IN_PERSON") @map("location_type") // IN_PERSON, GOOGLE_MEET, ZOOM, PHONE
+  locationDetails    String?         @map("location_details")
+  color              String          @default("#000000")
+  isActive           Boolean         @default(true) @map("is_active")
+  createdAt          DateTime        @default(now()) @map("created_at")
+  updatedAt          DateTime        @updatedAt @map("updated_at")
+
+  user               User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookings           Booking[]
+  waitlistEntries    WaitlistEntry[]
+
+  @@unique([userId, slug])
+  @@index([userId, isActive])
+  @@map("appointment_types")
+}
+
+// 4. Practitioners (Doctors, Therapists, Trainers, Instructors in a Practice)
+model Practitioner {
+  id                 String                 @id @default(uuid())
+  userId             String                 @map("user_id")
+  name               String
+  title              String                 // e.g. "Primary Care Physician", "LMFT", "Certified Yoga Teacher"
+  email              String?
+  phone              String?
+  bio                String?                @db.Text
+  avatarUrl          String?                @map("avatar_url")
+  isActive           Boolean                @default(true) @map("is_active")
+  createdAt          DateTime               @default(now()) @map("created_at")
+  updatedAt          DateTime               @updatedAt @map("updated_at")
+
+  user               User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  schedules          PractitionerSchedule[]
+  bookings           Booking[]
+  timeBlocks         TimeBlock[]
+
+  @@index([userId, isActive])
+  @@map("practitioners")
+}
+
+// 5. Practitioner Individual Working Hours
+model PractitionerSchedule {
+  id                 String       @id @default(uuid())
+  practitionerId     String       @map("practitioner_id")
+  dayOfWeek          Int          @map("day_of_week") // 0=Sunday, 1=Monday... 6=Saturday
+  startTime          String       @map("start_time")  // "09:00"
+  endTime            String       @map("end_time")    // "17:00"
+  isEnabled          Boolean      @default(true) @map("is_enabled")
+
+  practitioner       Practitioner @relation(fields: [practitionerId], references: [id], onDelete: Cascade)
+
+  @@unique([practitionerId, dayOfWeek])
+  @@index([practitionerId])
+  @@map("practitioner_schedules")
+}
+
+// 6. Time Blocks (Breaks, Leave, Emergencies)
+model TimeBlock {
+  id                 String        @id @default(uuid())
+  userId             String        @map("user_id")
+  practitionerId     String?       @map("practitioner_id")
+  title              String        // e.g. "Lunch Break", "Medical Conference", "Emergency On-Call"
+  type               String        @default("BREAK") // "BREAK", "LEAVE", "EMERGENCY"
+  startTime          DateTime      @map("start_time")
+  endTime            DateTime      @map("end_time")
+  notes              String?       @db.Text
+  createdAt          DateTime      @default(now()) @map("created_at")
+
+  user               User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  practitioner       Practitioner? @relation(fields: [practitionerId], references: [id], onDelete: Cascade)
+
+  @@index([userId, startTime, endTime])
+  @@index([practitionerId])
+  @@map("time_blocks")
+}
+
+// 7. Availability Rules (Practice-wide weekly schedules)
+model AvailabilityRule {
+  id                 String              @id @default(uuid())
+  userId             String              @map("user_id")
+  dayOfWeek          Int                 @map("day_of_week") // 0 = Sunday, 1 = Monday, ... 6 = Saturday
+  startTime          String              @map("start_time") // HH:mm format, e.g. "09:00"
+  endTime            String              @map("end_time")   // HH:mm format, e.g. "17:00"
+  isEnabled          Boolean             @default(true) @map("is_enabled")
+  createdAt          DateTime            @default(now()) @map("created_at")
+  updatedAt          DateTime            @updatedAt @map("updated_at")
+
+  user               User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  breaks             AvailabilityBreak[]
+
+  @@unique([userId, dayOfWeek])
+  @@index([userId])
+  @@map("availability_rules")
+}
+
+// 8. Availability Breaks (Practice-wide recurring daily breaks)
+model AvailabilityBreak {
+  id                 String           @id @default(uuid())
+  availabilityRuleId String           @map("availability_rule_id")
+  startTime          String           @map("start_time") // HH:mm format, e.g. "12:00"
+  endTime            String           @map("end_time")   // HH:mm format, e.g. "13:00"
+  label              String           @default("Break")
+  createdAt          DateTime         @default(now()) @map("created_at")
+
+  rule               AvailabilityRule @relation(fields: [availabilityRuleId], references: [id], onDelete: Cascade)
+
+  @@index([availabilityRuleId])
+  @@map("availability_breaks")
+}
+
+// 9. Unavailable Dates (Practice-wide holiday / office closed overrides)
+model UnavailableDate {
+  id                 String    @id @default(uuid())
+  userId             String    @map("user_id")
+  startDate          DateTime  @map("start_date")
+  endDate            DateTime  @map("end_date")
+  reason             String?
+  isFullDay          Boolean   @default(true) @map("is_full_day")
+  createdAt          DateTime  @default(now()) @map("created_at")
+
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, startDate, endDate])
+  @@map("unavailable_dates")
+}
+
+// 10. Bookings (Patient Visits & Sessions)
+model Booking {
+  id                 String            @id @default(uuid())
+  appointmentTypeId  String            @map("appointment_type_id")
+  hostId             String            @map("host_id")
+  practitionerId     String?           @map("practitioner_id")
+  guestName          String            @map("guest_name")
+  guestEmail         String            @map("guest_email")
+  guestPhone         String?           @map("guest_phone")
+  visitReason        String?           @map("visit_reason") @db.Text
+  patientType        String            @default("NEW") @map("patient_type") // NEW, RETURNING
+  privacyConsent     Boolean           @default(true) @map("privacy_consent")
+  confirmedByGuest   Boolean           @default(false) @map("confirmed_by_guest")
+  guestNotes         String?           @map("guest_notes") @db.Text
+  guestTimeZone      String            @default("UTC") @map("guest_time_zone")
+  startTime          DateTime          @map("start_time") // UTC ISO timestamp
+  endTime            DateTime          @map("end_time")   // UTC ISO timestamp
+  status             BookingStatus     @default(CONFIRMED)
+  meetingLink        String?           @map("meeting_link")
+  cancellationReason String?           @map("cancellation_reason") @db.Text
+  rescheduledFromId  String?           @map("rescheduled_from_id")
+  reminder24hSent    Boolean           @default(false) @map("reminder_24h_sent")
+  reminder1hSent     Boolean           @default(false) @map("reminder_1h_sent")
+  createdAt          DateTime          @default(now()) @map("created_at")
+  updatedAt          DateTime          @updatedAt @map("updated_at")
+
+  appointmentType    AppointmentType   @relation(fields: [appointmentTypeId], references: [id], onDelete: Restrict)
+  host               User              @relation("HostBookings", fields: [hostId], references: [id], onDelete: Restrict)
+  practitioner       Practitioner?     @relation(fields: [practitionerId], references: [id], onDelete: SetNull)
+  history            BookingHistory[]
+  notificationLogs   NotificationLog[]
+
+  @@index([hostId, status, startTime])
+  @@index([practitionerId])
+  @@index([appointmentTypeId])
+  @@index([guestEmail])
+  @@index([startTime, endTime])
+  @@map("bookings")
+}
+
+// 11. Waitlist Entries (Auto-offers freed slots on cancellation)
+model WaitlistEntry {
+  id                 String          @id @default(uuid())
+  appointmentTypeId  String          @map("appointment_type_id")
+  hostId             String          @map("host_id")
+  patientName        String          @map("patient_name")
+  patientEmail       String          @map("patient_email")
+  patientPhone       String?         @map("patient_phone")
+  preferredDate      DateTime?       @map("preferred_date")
+  notes              String?         @db.Text
+  status             String          @default("WAITING") // WAITING, OFFERED, CLAIMED, EXPIRED
+  offeredSlotStart   DateTime?       @map("offered_slot_start")
+  offeredSlotEnd     DateTime?       @map("offered_slot_end")
+  createdAt          DateTime        @default(now()) @map("created_at")
+  updatedAt          DateTime        @updatedAt @map("updated_at")
+
+  user               User            @relation(fields: [hostId], references: [id], onDelete: Cascade)
+  appointmentType    AppointmentType @relation(fields: [appointmentTypeId], references: [id], onDelete: Cascade)
+
+  @@index([hostId, status])
+  @@index([appointmentTypeId])
+  @@map("waitlist_entries")
+}
+
+// 12. Booking History (Audit trail of booking transitions)
+model BookingHistory {
+  id                 String         @id @default(uuid())
+  bookingId          String         @map("booking_id")
+  previousStatus     BookingStatus? @map("previous_status")
+  newStatus          BookingStatus  @map("new_status")
+  changedBy          String         @map("changed_by") // GUEST, HOST, SYSTEM
+  note               String?        @db.Text
+  createdAt          DateTime       @default(now()) @map("created_at")
+
+  booking            Booking        @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId])
+  @@map("booking_history")
+}
+
+// 13. Notification Logs (Audit trail of automated reminders & confirmations)
+model NotificationLog {
+  id                 String             @id @default(uuid())
+  bookingId          String?            @map("booking_id")
+  recipientEmail     String             @map("recipient_email")
+  notificationType   String             @map("notification_type") // e.g. "appointment-created", "appointment-reminder-24h", "appointment-reminder-1h", "waitlist-slot-offered"
+  channel            String             @default("EMAIL")
+  status             NotificationStatus @default(SENT)
+  payload            Json?
+  error              String?            @db.Text
+  createdAt          DateTime           @default(now()) @map("created_at")
+
+  booking            Booking?           @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+
+  @@index([bookingId])
+  @@index([recipientEmail])
+  @@index([status])
+  @@map("notification_logs")
+}
+
+// 14. Outbox Events (Transactional Outbox for Kafka event-driven publishing)
+model OutboxEvent {
+  id                 String       @id @default(uuid())
+  aggregateType      String       @map("aggregate_type") // e.g. "BOOKING", "WAITLIST"
+  aggregateId        String       @map("aggregate_id")   // bookingId or waitlistId
+  eventType          String       @map("event_type")     // "appointment-created", "appointment-cancelled", "appointment-reminder-24h", "appointment-reminder-1h"
+  payload            Json
+  status             OutboxStatus @default(PENDING)
+  retryCount         Int          @default(0) @map("retry_count")
+  lastError          String?      @map("last_error") @db.Text
+  createdAt          DateTime     @default(now()) @map("created_at")
+  publishedAt        DateTime?    @map("published_at")
+
+  @@index([status, createdAt])
+  @@map("outbox_events")
+}

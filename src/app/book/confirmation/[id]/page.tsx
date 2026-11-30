@@ -60,6 +60,7 @@ export default function BookingConfirmationPage({ params }: Props) {
 
   useEffect(() => {
     loadBooking();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   // Handle URL query action auto-triggers (e.g. from 24h / 1h reminder email links)
@@ -69,6 +70,7 @@ export default function BookingConfirmationPage({ params }: Props) {
     } else if (initialAction === "cancel" && booking && booking.status !== "CANCELLED") {
       setIsCancelModalOpen(true);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialAction, booking]);
 
   const handleConfirmAttendance = async () => {

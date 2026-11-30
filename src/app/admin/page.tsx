@@ -105,7 +105,8 @@ export default function StandaloneAdminPage() {
       loadOverviewData();
       loadCollectionData(selectedCollection);
     }
-  }, [isAuthenticated]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated, selectedCollection]);
 
   // Handle Admin Login (admin / 1234)
   const handleAdminLogin = (e: React.FormEvent) => {
@@ -239,7 +240,7 @@ export default function StandaloneAdminPage() {
         </div>
 
         <footer className="max-w-md w-full mx-auto text-center pt-6 text-[10px] text-neutral-400 font-mono">
-          Schedula System Administration // Secure Access Only
+          Schedula System Administration • Secure Access Only
         </footer>
       </div>
     );
@@ -274,7 +275,7 @@ export default function StandaloneAdminPage() {
           </Link>
           <div className="flex items-center gap-2">
             <span className="font-bold uppercase tracking-wider text-sm">
-              Schedula // Admin Console
+              Schedula • Admin Console
             </span>
             <span className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 border border-emerald-500/40 text-[10px] text-emerald-600 dark:text-emerald-400">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -921,7 +922,7 @@ export default function StandaloneAdminPage() {
                 </div>
               ) : records.length === 0 ? (
                 <div className="p-12 text-center text-neutral-500 font-mono">
-                  No records found in collection "{selectedCollection}".
+                  No records found in collection &quot;{selectedCollection}&quot;.
                 </div>
               ) : (
                 <div className="overflow-x-auto max-h-[500px]">
@@ -979,7 +980,7 @@ export default function StandaloneAdminPage() {
       {/* Global Admin Footer */}
       <footer className="border-t border-neutral-200 dark:border-neutral-800 px-6 sm:px-10 py-4 flex flex-col sm:flex-row items-center justify-between text-[11px] text-neutral-500 gap-2 bg-neutral-50 dark:bg-neutral-950">
         <div>
-          <span>SCHEDULA ADMIN COMMAND CENTER // Master Role</span>
+          <span>SCHEDULA ADMIN COMMAND CENTER • Master Role</span>
         </div>
         <div>
           <span>Powered by Aiven PostgreSQL, Valkey &amp; Kafka</span>

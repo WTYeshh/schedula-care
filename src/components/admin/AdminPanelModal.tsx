@@ -123,7 +123,8 @@ export default function AdminPanelModal({ isOpen, onClose }: Props) {
       loadCollectionData(selectedCollection);
       loadBackendConfig();
     }
-  }, [isOpen, isAuthenticated]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, isAuthenticated, selectedCollection]);
 
   // Handle Admin Login (username: admin, passward: 1234)
   const handleAdminLogin = (e: React.FormEvent) => {

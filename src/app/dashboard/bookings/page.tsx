@@ -67,6 +67,7 @@ export default function BookingsManagementPage() {
 
   useEffect(() => {
     fetchBookings();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [statusFilter, searchQuery]);
 
   const handleUpdateStatus = async (

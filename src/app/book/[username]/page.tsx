@@ -18,7 +18,7 @@ export default async function PublicHostPage({ params }: Props) {
   const appointmentTypes = profile.user?.appointmentTypes || [];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white py-12 px-4 sm:px-6 lg:px-8 flex flex-col justify-between font-sans">
+    <div className="min-h-screen bg-transparent text-black dark:text-white py-12 px-4 sm:px-6 lg:px-8 flex flex-col justify-between font-sans">
       {/* Top bar with Theme Toggle */}
       <div className="max-w-xl w-full mx-auto flex items-center justify-between pb-6 border-b border-neutral-200 dark:border-neutral-800 font-mono">
         <Link href="/" className="font-bold uppercase tracking-wider text-xs">
@@ -29,7 +29,7 @@ export default async function PublicHostPage({ params }: Props) {
 
       <div className="max-w-xl w-full mx-auto my-8 space-y-6">
         {/* Practice Profile Card */}
-        <div className="border border-neutral-300 dark:border-neutral-800 p-6 sm:p-8 text-center bg-white dark:bg-black">
+        <div className="border border-neutral-300 dark:border-neutral-800 p-6 sm:p-8 text-center bg-white/90 dark:bg-black/90 backdrop-blur-md">
           <div className="w-16 h-16 bg-black dark:bg-white text-white dark:text-black font-bold text-xl flex items-center justify-center mx-auto mb-4 border border-black dark:border-white">
             {profile.profileImage ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -81,7 +81,7 @@ export default async function PublicHostPage({ params }: Props) {
               <Link
                 key={type.id}
                 href={`/book/${profile.username}/${type.slug}`}
-                className="group block border border-neutral-300 dark:border-neutral-800 hover:border-black dark:hover:border-white p-5 transition-colors bg-white dark:bg-black"
+                className="group block border border-neutral-300 dark:border-neutral-800 hover:border-black dark:hover:border-white p-5 transition-colors bg-white/90 dark:bg-black/90 backdrop-blur-md"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-1">

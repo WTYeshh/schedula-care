@@ -16,7 +16,7 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white flex flex-col md:flex-row">
+    <div className="min-h-screen bg-transparent text-black dark:text-white flex flex-col md:flex-row">
       {/* Sidebar */}
       <DashboardSidebar user={session} />
 

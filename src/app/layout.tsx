@@ -45,8 +45,20 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeHydrationScript }} />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white dark:bg-black text-black dark:text-white min-h-screen`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased text-black dark:text-white min-h-screen relative selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black`}
       >
+        {/* Full-bleed Wallpaper Background */}
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 -z-50 pointer-events-none bg-cover bg-center bg-no-repeat bg-fixed"
+          style={{ backgroundImage: "url('/BG.png')" }}
+        />
+        {/* Theme Contrast Overlay */}
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 -z-40 pointer-events-none bg-white/60 dark:bg-black/75 backdrop-blur-[1px] transition-colors duration-200"
+        />
+
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

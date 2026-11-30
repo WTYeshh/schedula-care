@@ -159,7 +159,7 @@ export default function StandaloneAdminPage() {
   // --------------------------------------------------------------------------
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white flex flex-col justify-between p-6 sm:p-12 font-mono text-xs selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
+      <div className="min-h-screen bg-transparent text-black dark:text-white flex flex-col justify-between p-6 sm:p-12 font-mono text-xs selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
         <header className="max-w-md w-full mx-auto flex items-center justify-between pb-6 border-b border-neutral-200 dark:border-neutral-800">
           <Link
             href="/"
@@ -261,7 +261,7 @@ export default function StandaloneAdminPage() {
   );
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white font-mono text-xs flex flex-col justify-between selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
+    <div className="min-h-screen bg-transparent text-black dark:text-white font-mono text-xs flex flex-col justify-between selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
       {/* Top Admin Header */}
       <header className="h-16 border-b border-neutral-200 dark:border-neutral-800 px-6 sm:px-10 flex items-center justify-between sticky top-0 z-40 bg-white/95 dark:bg-black/95 backdrop-blur-sm">
         <div className="flex items-center gap-4">

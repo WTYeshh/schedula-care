@@ -39,7 +39,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white flex flex-col justify-between p-6 sm:p-12 font-mono text-xs selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
+    <div className="min-h-screen bg-transparent text-black dark:text-white flex flex-col justify-between p-6 sm:p-12 font-mono text-xs selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
       {/* Top Header */}
       <div className="max-w-md w-full mx-auto flex items-center justify-between pb-6 border-b border-neutral-200 dark:border-neutral-800">
         <Link

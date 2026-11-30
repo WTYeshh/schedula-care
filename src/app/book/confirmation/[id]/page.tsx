@@ -139,8 +139,8 @@ export default function BookingConfirmationPage({ params }: Props) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white flex items-center justify-center p-4 font-mono text-xs">
-        <div className="flex items-center gap-2">
+      <div className="min-h-screen bg-transparent text-black dark:text-white flex items-center justify-center p-4 font-mono text-xs">
+        <div className="flex items-center gap-2 bg-white/90 dark:bg-black/90 p-4 border border-neutral-300 dark:border-neutral-800">
           <Loader2 className="w-4 h-4 animate-spin text-black dark:text-white" />
           <span>Loading appointment receipt...</span>
         </div>
@@ -150,8 +150,8 @@ export default function BookingConfirmationPage({ params }: Props) {
 
   if (errorMsg || !booking) {
     return (
-      <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white flex items-center justify-center p-4 font-mono text-xs">
-        <div className="border border-neutral-300 dark:border-neutral-800 p-8 max-w-md w-full text-center space-y-3">
+      <div className="min-h-screen bg-transparent text-black dark:text-white flex items-center justify-center p-4 font-mono text-xs">
+        <div className="border border-neutral-300 dark:border-neutral-800 p-8 max-w-md w-full text-center space-y-3 bg-white/95 dark:bg-black/95 backdrop-blur-md">
           <h2 className="text-sm font-bold uppercase">Appointment Not Found</h2>
           <p className="text-neutral-500">
             The booking receipt may have expired or is invalid.
@@ -168,9 +168,9 @@ export default function BookingConfirmationPage({ params }: Props) {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white flex flex-col justify-between selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black font-sans transition-colors duration-200">
+    <div className="min-h-screen bg-transparent text-black dark:text-white flex flex-col justify-between selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black font-sans transition-colors duration-200">
       {/* Header */}
-      <header className="h-16 border-b border-neutral-200 dark:border-neutral-800 px-6 sm:px-12 flex items-center justify-between sticky top-0 z-30 bg-white/90 dark:bg-black/90 backdrop-blur-sm">
+      <header className="h-16 border-b border-neutral-200 dark:border-neutral-800 px-6 sm:px-12 flex items-center justify-between sticky top-0 z-30 bg-white/80 dark:bg-black/80 backdrop-blur-md">
         <Link
           href={`/book/${booking.host.username}`}
           className="text-xs font-mono uppercase tracking-wider text-neutral-500 hover:text-black dark:hover:text-white transition-colors"
@@ -181,7 +181,7 @@ export default function BookingConfirmationPage({ params }: Props) {
       </header>
 
       {/* Main Container */}
-      <div className="max-w-xl w-full mx-auto my-8 border border-neutral-300 dark:border-neutral-800 p-6 sm:p-10 bg-white dark:bg-black font-mono text-xs space-y-6">
+      <div className="max-w-xl w-full mx-auto my-8 border border-neutral-300 dark:border-neutral-800 p-6 sm:p-10 bg-white/95 dark:bg-black/95 backdrop-blur-md font-mono text-xs space-y-6">
         {/* Status Banner */}
         <div className="border-b border-neutral-200 dark:border-neutral-800 pb-6 text-center space-y-2">
           {booking.status === "CONFIRMED" ? (

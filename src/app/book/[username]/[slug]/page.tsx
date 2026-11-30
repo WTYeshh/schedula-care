@@ -217,7 +217,7 @@ export default function HealthBookingFlowPage({ params }: Props) {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white flex flex-col justify-between selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black font-sans transition-colors duration-200">
+    <div className="min-h-screen bg-transparent text-black dark:text-white flex flex-col justify-between selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black font-sans transition-colors duration-200">
       {/* Header */}
       <header className="h-16 border-b border-neutral-200 dark:border-neutral-800 px-6 sm:px-12 flex items-center justify-between sticky top-0 z-30 bg-white/90 dark:bg-black/90 backdrop-blur-sm">
         <Link
@@ -231,7 +231,7 @@ export default function HealthBookingFlowPage({ params }: Props) {
       </header>
 
       {/* Main Container */}
-      <div className="max-w-5xl w-full mx-auto my-8 border border-neutral-300 dark:border-neutral-800 flex flex-col md:flex-row bg-white dark:bg-black shadow-none">
+      <div className="max-w-5xl w-full mx-auto my-8 border border-neutral-300 dark:border-neutral-800 flex flex-col md:flex-row bg-white/95 dark:bg-black/95 backdrop-blur-md shadow-none">
         {/* Left Column: Service, Clinic Info & Privacy Notice */}
         <div className="w-full md:w-80 border-b md:border-b-0 md:border-r border-neutral-200 dark:border-neutral-800 p-6 md:p-8 flex flex-col justify-between font-mono text-xs bg-neutral-50/50 dark:bg-neutral-950/50">
           <div className="space-y-4">
